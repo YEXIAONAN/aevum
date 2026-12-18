@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 
 const run = randomUUID().slice(0, 8)
 const alice = `alice_${run}`
-const firstTeamName = `ZERO_R ${run}`
+const firstTeamName = `First Light ${run}`
 const secondTeamName = `Platform Ops ${run}`
 
 const rootPassword = process.env.E2E_ROOT_PASSWORD ?? ''

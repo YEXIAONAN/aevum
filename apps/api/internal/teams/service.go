@@ -12,10 +12,10 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/audit"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/audit"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 // AccountDirectory resolves existing accounts for invitations. It is served

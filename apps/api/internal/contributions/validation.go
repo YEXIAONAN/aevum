@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
 )
 
 func invalid(field, message string) error {

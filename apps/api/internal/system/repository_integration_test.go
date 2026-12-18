@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/database"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/testdb"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/database"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/testdb"
 )
 
 func TestRepositoryReadsBaselineState(t *testing.T) {

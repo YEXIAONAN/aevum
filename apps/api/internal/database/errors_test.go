@@ -11,7 +11,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
 )
 
 func TestSafeErrorPreservesClassificationWithoutCredentials(t *testing.T) {

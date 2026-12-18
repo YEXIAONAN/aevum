@@ -12,10 +12,10 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/audit"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/teams"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/audit"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/teams"
 )
 
 type Service struct {

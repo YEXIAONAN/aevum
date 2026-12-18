@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
 )
 
 // CSRFHeader must be present on mutating API requests. A custom header cannot

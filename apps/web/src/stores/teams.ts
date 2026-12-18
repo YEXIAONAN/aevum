@@ -40,7 +40,7 @@ export const useTeamsStore = defineStore('teams', () => {
   const currentTeam = computed(() => teams.value.find((t) => t.id === currentTeamId.value) ?? null)
 
   function errorMessage(reason: unknown): string {
-    return reason instanceof ApiError ? reason.message : '无法连接到 Nexora API'
+    return reason instanceof ApiError ? reason.message : '无法连接到 Aevum API'
   }
 
   function reconcileSelection(): void {

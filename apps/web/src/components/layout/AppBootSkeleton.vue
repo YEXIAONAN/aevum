@@ -11,9 +11,9 @@ withDefaults(defineProps<{ bare?: boolean }>(), { bare: false })
         class="flex h-10 w-10 items-center justify-center rounded-[11px] bg-accent text-sm font-bold text-accent-contrast"
         aria-hidden="true"
       >
-        N
+        A
       </span>
-      <p class="mt-3 text-caption font-medium text-ink">Nexora</p>
+      <p class="mt-3 text-caption font-medium text-ink">Aevum</p>
       <SkeletonBlock width="88px" height="6px" radius="999px" class="mt-3" />
       <span class="sr-only" role="status">正在加载</span>
     </div>
@@ -27,7 +27,7 @@ withDefaults(defineProps<{ bare?: boolean }>(), { bare: false })
       <div class="flex h-[var(--topbar-height)] items-center gap-2.5 px-4">
         <span
           class="flex h-8 w-8 items-center justify-center rounded-[9px] bg-accent text-[13px] font-bold text-accent-contrast"
-          >N</span
+          >A</span
         >
         <div class="space-y-1.5">
           <SkeletonBlock width="52px" height="10px" />

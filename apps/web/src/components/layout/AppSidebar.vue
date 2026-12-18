@@ -115,10 +115,10 @@ function isActive(item: NavItem): boolean {
             class="flex h-8 w-8 items-center justify-center rounded-[9px] bg-accent text-[13px] font-bold text-accent-contrast"
             aria-hidden="true"
           >
-            N
+            A
           </span>
           <span class="flex flex-col">
-            <span class="text-[15px] leading-5 font-semibold tracking-tight text-ink">Nexora</span>
+            <span class="text-[15px] leading-5 font-semibold tracking-tight text-ink">Aevum</span>
             <span class="text-[10px] leading-3 tracking-wide text-ink-subtle">团队协作平台</span>
           </span>
         </RouterLink>

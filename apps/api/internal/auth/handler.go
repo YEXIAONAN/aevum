@@ -10,8 +10,8 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 // Handler maps HTTP requests to the auth service. It contains no business

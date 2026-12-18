@@ -9,10 +9,10 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/projects"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/teams"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/projects"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/teams"
 )
 
 type Service struct {

@@ -8,9 +8,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/projects"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/projects"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 func (s *Service) Weight(ctx context.Context, a reqctx.Identity, teamID, pid, id uuid.UUID, weight, version int, reason string) (out Task, err error) {

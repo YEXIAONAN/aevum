@@ -173,7 +173,7 @@ router.beforeEach(async (to) => {
 })
 
 router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} · Nexora` : 'Nexora'
+  document.title = to.meta.title ? `${to.meta.title} · Aevum` : 'Aevum'
 })
 
 export default router

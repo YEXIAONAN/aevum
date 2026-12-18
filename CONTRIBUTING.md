@@ -53,7 +53,7 @@ cd apps/api && TEST_DATABASE_URL="..." go test -tags=integration ./...
 - 迁移文件位于 `apps/api/internal/database/migrations`，命名 `NNNNN_description.sql`。
 - 每个迁移必须包含 `-- +goose Up` 与 `-- +goose Down`。
 - 已合并到 `main` 的迁移不得修改；新增变更使用新 migration。
-- 生产环境禁止自动迁移，必须显式运行 `nexora-migrate -command up`。
+- 生产环境禁止自动迁移，必须显式运行 `aevum-migrate -command up`。
 - 破坏性变更（删列、改类型、数据重写）必须提供回填与回滚说明。
 
 ## 安全

@@ -2,7 +2,7 @@
 
 Phase 05 M3 在生产 API 启动时只读检查数据库角色。迁移、初始化与备份由独立运维连接执行，普通 API 不能使用数据库/schema/table/function owner 或超级用户的凭据。检查拒绝高权限角色及其可切换的成员资格、CREATEDB/CREATEROLE/REPLICATION/BYPASSRLS、当前数据库 CREATE、业务 schema CREATE、schema/表/函数所有权、TRUNCATE 以及 audit_events 的 UPDATE/DELETE/TRUNCATE。同时拒绝 SET session_replication_role 的授权，防止通过 replica 模式绕过触发器。存在 v11 时还必须有 bonus_workflow_command / bonus_workflow_workspace 的 EXECUTE 和 bonus_payments / bonus_commands 的 SELECT；拒绝任意奖金表的直接写入权限（含列级权限、REFERENCES/TRIGGER）以及其他 bonus_ 触发器/辅助函数的有效 EXECUTE 权限。角色检查不会变更任何 ACL、数据库或运行容器。
 
-当前开发 Compose 的 POSTGRES_USER 是开发初始化/迁移角色；此配置不等同于生产应用最小权限。M3 没有升级开发数据库、修改其角色或重启其服务。生产将普通 API 切换到受限凭据前，须由运维在目标 Nexora 专用数据库审核授权；迁移 CLI 使用单独受保护的凭据。无需将密码写入 SQL、仓库或日志。
+当前开发 Compose 的 POSTGRES_USER 是开发初始化/迁移角色；此配置不等同于生产应用最小权限。M3 没有升级开发数据库、修改其角色或重启其服务。生产将普通 API 切换到受限凭据前，须由运维在目标 Aevum 专用数据库审核授权；迁移 CLI 使用单独受保护的凭据。无需将密码写入 SQL、仓库或日志。
 
 以下是 **v9–v11 专用数据库** 的审核清单，不由应用自动执行；替换 schema/app_role/database 为实际运维选择，不要向其他项目数据库应用。角色应独立 LOGIN、无其他角色成员资格、非数据库 owner，密码由受控凭据管理渠道设置。不要把初始 owner 角色降权来兼作应用角色。API 启动与就绪检查最低要求 v9（Phase07 进展上报），当前版本 v11（奖金工作流）；v8 不再可用于接收流量。应用 v9 迁移后须补授 task_progress_reports 的 SELECT/INSERT；v10 新增奖金基础表，通用 SELECT 授权覆盖已存在的新表。只有 v11 挂载奖金读写路由，v9/v10 均不挂载。升级至 v11 后须在通用授权之后执行下方 v11 configure 步骤，补齐新表/入口函数权限并收回直接写入和辅助函数权限，否则生产角色检查拒绝启动。
 

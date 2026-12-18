@@ -50,7 +50,7 @@ OpenAPI 3.1 定义位于 [openapi.yaml](openapi.yaml)。
 成功：
 
 ```json
-{ "data": { "name": "Nexora", "version": "0.1.0" } }
+{ "data": { "name": "Aevum", "version": "0.1.0" } }
 ```
 
 失败：

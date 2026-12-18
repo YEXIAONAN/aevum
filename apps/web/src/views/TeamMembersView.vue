@@ -73,7 +73,7 @@ const actionsEnabled = computed(
 )
 
 function messageOf(reason: unknown): string {
-  return reason instanceof ApiError ? reason.message : '无法连接到 Nexora API'
+  return reason instanceof ApiError ? reason.message : '无法连接到 Aevum API'
 }
 
 function initials(value: string): string {

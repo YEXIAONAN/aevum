@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
 )
 
 type fakeSystemStore struct {
@@ -146,7 +146,7 @@ func TestMeta(t *testing.T) {
 	if err := json.Unmarshal(recorder.Body.Bytes(), &payload); err != nil {
 		t.Fatalf("decode: %v", err)
 	}
-	if payload.Data.Name != "Nexora" {
+	if payload.Data.Name != "Aevum" {
 		t.Errorf("name = %q", payload.Data.Name)
 	}
 	if payload.Data.InstanceID == nil || *payload.Data.InstanceID != store.installationID {

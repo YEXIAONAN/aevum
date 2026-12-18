@@ -15,11 +15,11 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/audit"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/database"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/observability"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/audit"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/database"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/observability"
 )
 
 func main() {

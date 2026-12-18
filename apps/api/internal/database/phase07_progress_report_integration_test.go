@@ -13,7 +13,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/pressly/goose/v3"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/testdb"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/testdb"
 )
 
 func TestTaskProgressReportMigrationUpgradeAndRollback(t *testing.T) {

@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
- * Nexora Design System 2.0
+ * Aevum Design System 2.0
  *
  * One source of truth for colour, type, spacing, radius, border, shadow,
  * motion and layout dimensions. Pages consume these tokens through the

@@ -211,7 +211,7 @@ jobs:
         run: docker compose config -q
 
       - name: Build API image
-        run: docker build -f infra/docker/api.Dockerfile -t nexora-api:ci .
+        run: docker build -f infra/docker/api.Dockerfile -t aevum-api:ci .
 
       - name: Build web image
-        run: docker build -f infra/docker/web.Dockerfile -t nexora-web:ci .
+        run: docker build -f infra/docker/web.Dockerfile -t aevum-web:ci .

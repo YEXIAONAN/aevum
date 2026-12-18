@@ -13,11 +13,11 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/bonusresults"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/database"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/testdb"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/bonusresults"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/database"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/testdb"
 )
 
 func TestM3MineFiltersDraftsAndRequiresActiveSessionMembership(t *testing.T) {

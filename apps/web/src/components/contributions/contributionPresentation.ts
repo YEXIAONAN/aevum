@@ -67,7 +67,7 @@ export const caseStatusLabel = (status: ContributionCase['case_workflow_status']
 export const versionStatusLabel = (status: ContributionVersion['status']) => versionStatuses[status]
 
 export function contributionError(reason: unknown): string {
-  if (!(reason instanceof ApiError)) return '无法连接到 Nexora API，请稍后重试。'
+  if (!(reason instanceof ApiError)) return '无法连接到 Aevum API，请稍后重试。'
   const guidance: Record<number, string> = {
     401: '登录已失效，请重新登录。',
     403: '当前没有操作权限，或不符合独立性要求。',

@@ -13,9 +13,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/contributions"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/projects"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/contributions"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/projects"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 func TestServiceContributionIdempotenceAndVersions(t *testing.T) {

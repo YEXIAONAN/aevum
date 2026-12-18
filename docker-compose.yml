@@ -24,7 +24,7 @@ services:
     build:
       context: .
       dockerfile: infra/docker/api.Dockerfile
-    entrypoint: ["nexora-migrate"]
+    entrypoint: ["aevum-migrate"]
     command: ["-command", "up"]
     environment:
       NEXORA_ENV: development

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 // Middleware resolves the session cookie into a request identity. Expired,

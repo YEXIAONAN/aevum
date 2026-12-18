@@ -30,7 +30,7 @@ const actionMessage = ref<string | null>(null)
 const busy = ref<string | null>(null)
 
 function messageOf(reason: unknown): string {
-  return reason instanceof ApiError ? reason.message : '无法连接到 Nexora API'
+  return reason instanceof ApiError ? reason.message : '无法连接到 Aevum API'
 }
 
 function initials(value: string | undefined): string {

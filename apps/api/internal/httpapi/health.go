@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/database"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/version"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/database"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/version"
 )
 
 const readinessTimeout = 3 * time.Second
@@ -97,7 +97,7 @@ func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
 
 	build := version.Get()
 	payload := metaData{
-		Name:             "Nexora",
+		Name:             "Aevum",
 		Version:          build.Version,
 		Channel:          "alpha",
 		Environment:      string(s.cfg.Environment),

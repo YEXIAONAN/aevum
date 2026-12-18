@@ -1,12 +1,12 @@
-# Nexora
+# Aevum
 
-![Nexora](https://socialify.git.ci/YEXIAONAN/Nexora/image?description=1&font=Rokkitt&language=1&name=1&owner=1&pattern=Circuit+Board&theme=Light)
+![Aevum](https://socialify.git.ci/YEXIAONAN/aevum/image?description=1&font=Rokkitt&language=1&name=1&owner=1&pattern=Circuit+Board&theme=Light)
 
-**Nexora — 团队协作与项目交付管理平台**
+**Aevum — 团队协作与项目交付管理平台**
 
-Nexora 是一个面向团队协作和项目交付的管理平台，围绕团队、项目、任务与贡献建立完整的协作流程。
+Aevum 是 First Light（FL）开发的团队协作与项目交付平台，围绕团队、项目、任务与贡献建立完整的协作流程。
 
-从任务分配、进度上报、成果验收，到贡献核算与奖金管理，Nexora 希望让团队工作过程可追踪、交付结果可验证、成员贡献可核算。
+从任务分配、进度上报、成果验收，到贡献核算与奖金管理，Aevum 希望让团队工作过程可追踪、交付结果可验证、成员贡献可核算。
 
 > 不只是管理任务，更是让每一份贡献都有据可循。
 
@@ -61,7 +61,7 @@ Nexora 是一个面向团队协作和项目交付的管理平台，围绕团队�
 ## 项目结构
 
 ```text
-Nexora/
+aevum/
 ├── apps/
 │   ├── api/             # Go 后端 API
 │   └── web/             # Vue 前端应用
@@ -84,7 +84,7 @@ Nexora/
 | 依赖 | 版本 |
 | --- | --- |
 | Docker + Docker Compose | Compose v2 |
-| Go | 1.26.11+ |
+| Go | 1.26.12+ |
 | Node.js | 22+ |
 | pnpm | 10.x |
 
@@ -95,8 +95,8 @@ Nexora/
 克隆项目：
 
 ```bash
-git clone https://github.com/YEXIAONAN/Nexora.git
-cd Nexora
+git clone https://github.com/YEXIAONAN/aevum.git
+cd aevum
 ```
 
 启用 pnpm：
@@ -135,11 +135,11 @@ cp .env.example .env
 
 按 `Ctrl+C` 停止本次启动的 API 和前端。PostgreSQL 容器及数据会保留，再次执行 `./start` 即可继续使用。
 
-更多环境配置、外部数据库和手动启动方式，请阅读运维文档。
+已有部署可继续使用原有 `NEXORA_*` 环境变量、`nexora` Compose 项目及其数据库和卷。更多环境配置、外部数据库和手动启动方式见[部署文档](docs/operations/deployment.md)。
 
 ## 权限设计
 
-Nexora 将平台管理、团队管理与项目业务权限分离。
+Aevum 将平台管理、团队管理与项目业务权限分离。
 
 - **ROOT：** 平台级管理员，负责平台用户管理。
 - **Owner / Admin：** 团队级管理角色，负责团队成员与团队资源。
@@ -183,6 +183,6 @@ make e2e        # Playwright E2E 测试
 
 ---
 
-**Nexora**
+**Aevum**
 
 让协作有序，让交付有据，让贡献有价值。

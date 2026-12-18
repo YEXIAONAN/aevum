@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 const teamHTTPPassword = httpRootPassword

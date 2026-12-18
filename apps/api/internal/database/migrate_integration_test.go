@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/testdb"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/testdb"
 	"github.com/pressly/goose/v3"
 )
 
