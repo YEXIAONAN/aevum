@@ -3,7 +3,7 @@
 package httpapi
 
 import (
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
 	"net/http"
 	"testing"
 )

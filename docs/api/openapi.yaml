@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
-  title: Nexora API
+  title: Aevum API
   version: 0.1.0
   description: |
-    Nexora V1.0 的 HTTP 接口契约。
+    Aevum V1.0 的 HTTP 接口契约。
 
     Phase 07 增加结构化任务进展上报（Schema v9），并把团队创建限定为平台管理员。
     Phase 06 M3 增加只读奖金批次与本人正式结果（基础 Schema v10；当前奖金 HTTP 路由统一要求 Schema v11）。
@@ -4717,7 +4717,7 @@ components:
       properties:
         name:
           type: string
-          example: Nexora
+          example: Aevum
         version:
           type: string
           example: 0.1.0

@@ -1843,7 +1843,7 @@ export interface components {
             checked_at: string;
         };
         Meta: {
-            /** @example Nexora */
+            /** @example Aevum */
             name: string;
             /** @example 0.1.0 */
             version: string;

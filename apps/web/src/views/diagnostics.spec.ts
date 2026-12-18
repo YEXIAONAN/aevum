@@ -16,7 +16,7 @@ function serveChecks() {
         String(input).includes('/meta')
           ? {
               data: {
-                name: 'Nexora',
+                name: 'Aevum',
                 version: 'test',
                 environment: 'test',
                 commit: 'test',

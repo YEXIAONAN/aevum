@@ -85,13 +85,13 @@ describe('mutating requests', () => {
     )
     vi.stubGlobal('fetch', fetchMock)
 
-    await requestJSON('/api/v1/teams', { method: 'POST', body: { name: 'ZERO_R' } })
+    await requestJSON('/api/v1/teams', { method: 'POST', body: { name: 'First Light' } })
 
     const init = fetchMock.mock.calls[0]?.[1]
     expect(init?.method).toBe('POST')
     expect((init?.headers as Record<string, string>)['X-Nexora-CSRF']).toBe('1')
     expect((init?.headers as Record<string, string>)['Content-Type']).toBe('application/json')
-    expect(init?.body).toBe(JSON.stringify({ name: 'ZERO_R' }))
+    expect(init?.body).toBe(JSON.stringify({ name: 'First Light' }))
     expect(init?.credentials).toBe('same-origin')
   })
 

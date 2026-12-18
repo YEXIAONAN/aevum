@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nexora one-command development entry point.
+# Aevum one-command development entry point.
 #
 #   ./start
 #
@@ -140,7 +140,7 @@ esac
 mkdir -p "$RUN_DIR"
 
 echo
-printf '\033[1mNexora\033[0m · 本地开发启动\n'
+printf '\033[1mAevum\033[0m · 本地开发启动\n'
 echo "────────────────────────────────────────"
 
 # 0. Source hygiene -----------------------------------------------------------
@@ -278,7 +278,7 @@ case "$registration" in
 esac
 
 echo "────────────────────────────────────────"
-printf '\033[1;32mNexora 已启动\033[0m\n\n'
+printf '\033[1;32mAevum 已启动\033[0m\n\n'
 printf '  前端地址   \033[4m%s\033[0m\n' "$WEB_URL"
 printf '  后端 API   http://127.0.0.1:%s\n' "$API_PORT"
 printf '  运行模式   %s\n' "${NEXORA_ENV:-development}"

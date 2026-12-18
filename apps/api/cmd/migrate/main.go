@@ -9,9 +9,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/database"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/observability"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/database"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/observability"
 )
 
 func main() {

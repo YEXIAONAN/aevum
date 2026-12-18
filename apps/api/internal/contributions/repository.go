@@ -9,7 +9,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 type Repository struct{ pool *pgxpool.Pool }

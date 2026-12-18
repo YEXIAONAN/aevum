@@ -4,8 +4,8 @@ package httpapi
 
 import (
 	"bytes"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
 	"github.com/google/uuid"
 	"mime/multipart"
 	"net/http"

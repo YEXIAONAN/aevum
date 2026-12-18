@@ -28,7 +28,7 @@ function jsonResponse(payload: unknown, status = 200): Response {
 }
 
 const meta = {
-  name: 'Nexora',
+  name: 'Aevum',
   version: '0.1.0',
   commit: 'abc1234',
   build_time: '2026-11-17T00:00:00Z',

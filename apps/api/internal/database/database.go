@@ -11,7 +11,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
 )
 
 // Open creates the application connection pool and verifies connectivity.

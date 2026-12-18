@@ -3,8 +3,8 @@ package submissions
 import (
 	"bytes"
 	"errors"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"io"

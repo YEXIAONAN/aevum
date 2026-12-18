@@ -71,7 +71,7 @@ async function submitCreate(): Promise<void> {
     if (reason instanceof ApiError && reason.fields) {
       createError.value = Object.values(reason.fields).join('；')
     } else {
-      createError.value = reason instanceof ApiError ? reason.message : '无法连接到 Nexora API'
+      createError.value = reason instanceof ApiError ? reason.message : '无法连接到 Aevum API'
     }
   } finally {
     creating.value = false

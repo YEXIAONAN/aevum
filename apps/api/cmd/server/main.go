@@ -1,4 +1,4 @@
-// Command server runs the Nexora HTTP API.
+// Command server runs the Aevum HTTP API.
 package main
 
 import (
@@ -12,22 +12,22 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/audit"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/bonusresults"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/bonusrounds"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/contributions"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/database"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpapi"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/observability"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/projects"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/submissions"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/system"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/tasks"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/teams"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/version"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/audit"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/bonusresults"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/bonusrounds"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/contributions"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/database"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpapi"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/observability"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/projects"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/submissions"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/system"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/tasks"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/teams"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/version"
 )
 
 func main() {

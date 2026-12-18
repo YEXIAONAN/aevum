@@ -111,7 +111,7 @@ export async function requestJSON<T>(path: string, options: RequestOptions = {})
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw new ApiError('请求超时，请稍后重试')
     }
-    throw new ApiError('无法连接到 Nexora API')
+    throw new ApiError('无法连接到 Aevum API')
   } finally {
     window.clearTimeout(timer)
     signal?.removeEventListener('abort', abortFromCaller)

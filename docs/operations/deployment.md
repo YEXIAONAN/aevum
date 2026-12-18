@@ -54,7 +54,7 @@ curl -fsS http://localhost:3000/ >/dev/null
 make bootstrap
 
 # 容器环境（交互式终端，无回显读取并确认密码）
-docker compose --profile full exec api nexora-bootstrap -username admin
+docker compose --profile full exec api aevum-bootstrap -username admin
 ```
 
 - 重复引导会被安全拒绝（数据库部分唯一索引保证全库仅一个 ROOT）。
@@ -70,7 +70,7 @@ ROOT 负责平台用户管理和创建团队时指定 Owner，不因创建团队
 1. **认证已合并，生产环境仍须单独验收**：必须部署 HTTPS、强凭据、反向代理和运行权限边界。开发 Compose 固定 `NEXORA_ENV=development`，不应直接当作生产配置。
 2. **TLS**：在反向代理或负载均衡器终止 TLS；HSTS 仅在 `NEXORA_ENV=production` 时由 API 返回。
 3. **密钥**：数据库密码、会话密钥通过部署平台注入，不写入镜像或仓库。
-4. **迁移与角色**：生产禁止 `NEXORA_MIGRATE_ON_START=true`（配置校验会拒绝启动）；使用独立 migration owner 运行 `nexora-migrate -command up`，完成下文 v11 授权配置后再部署 API。API 只能使用普通 app 凭据，不复用迁移 owner。
+4. **迁移与角色**：生产禁止 `NEXORA_MIGRATE_ON_START=true`（配置校验会拒绝启动）；使用独立 migration owner 运行 `aevum-migrate -command up`，完成下文 v11 授权配置后再部署 API。API 只能使用普通 app 凭据，不复用迁移 owner。
 5. **多副本**：迁移只由一个 Job 执行；API 进程无状态，但当前私有附件使用本地目录，不可据此宣称整个系统可直接水平扩容。
 6. **数据库与恢复**：托管 PostgreSQL 建议开启自动备份与时间点恢复；验证数据库与附件的同恢复点备份，并在单独审核目标库执行恢复演练。
 7. **日志**：容器 stdout JSON 日志接入采集系统；按 `request_id` 关联请求。
@@ -88,7 +88,7 @@ docker build -f infra/docker/api.Dockerfile \
   --build-arg VERSION=0.1.0-alpha.2 \
   --build-arg COMMIT="${COMMIT:?请提供实际构建提交}" \
   --build-arg BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
-  -t nexora-api:0.1.0-alpha.2 .
+  -t aevum-api:0.1.0-alpha.2 .
 ```
 
 构建信息通过 `GET /api/v1/meta` 暴露，不包含敏感配置。API 默认版本与 Web 包版本均为 `0.1.0-alpha.2`；链接时注入的版本可覆盖 API 默认值，应核对实际构建参数。以上命令仅为构建示例，不表示镜像、标签或远程 Release 已发布。
@@ -101,7 +101,7 @@ docker build -f infra/docker/api.Dockerfile \
   --build-arg COMMIT="${COMMIT:?请提供实际构建提交}" \
   --build-arg BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
   --build-arg GOPROXY=https://goproxy.cn,direct \
-  -t nexora-api:0.1.0-alpha.2 .
+  -t aevum-api:0.1.0-alpha.2 .
 ```
 
 Web 镜像构建参数 `VITE_API_BASE_URL` 默认为空，表示同源 `/api`。

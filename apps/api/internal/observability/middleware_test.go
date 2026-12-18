@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 func testLogger() *slog.Logger {

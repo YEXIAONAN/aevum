@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 
 const run = randomUUID().slice(0, 8)
 const reviewerUsername = `phase04_reviewer_${run}`
-const teamName = `Phase04 ZERO_R ${run}`
+const teamName = `Phase04 First Light ${run}`
 const password = process.env.E2E_ROOT_PASSWORD ?? ''
 const headers = { 'X-Nexora-CSRF': '1' }
 let team = '',
@@ -114,7 +114,7 @@ test('real UI submits V1 with a reference and private attachment, remains at 80%
   await page.getByLabel('证据类型', { exact: true }).selectOption('pull_request')
   await page
     .getByLabel('证据地址', { exact: true })
-    .fill('https://github.com/YEXIAONAN/Nexora/pull/3')
+    .fill('https://github.com/YEXIAONAN/aevum/pull/3')
   await page.getByLabel('证据标签', { exact: true }).fill('参考实现')
   await page.getByLabel('成果附件', { exact: true }).setInputFiles({
     name: 'evidence-v1.txt',

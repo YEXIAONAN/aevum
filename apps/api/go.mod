@@ -1,4 +1,4 @@
-module github.com/YEXIAONAN/Nexora/apps/api
+module github.com/YEXIAONAN/aevum/apps/api
 
 go 1.26.11
 

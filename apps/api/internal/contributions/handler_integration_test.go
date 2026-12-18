@@ -14,12 +14,12 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/contributions"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/projects"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/submissions"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/tasks"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/teams"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/contributions"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/projects"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/submissions"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/tasks"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/teams"
 )
 
 func TestHTTPContributionLifecycle(t *testing.T) {

@@ -12,7 +12,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/contributions"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/contributions"
 )
 
 // Both calls use independent service transactions/connections. A third

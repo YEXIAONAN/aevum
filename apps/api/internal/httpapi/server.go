@@ -8,11 +8,11 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/httpx"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/observability"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/teams"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/httpx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/observability"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/teams"
 )
 
 // SystemStore is the slice of platform state the HTTP layer needs. Keeping it

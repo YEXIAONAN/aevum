@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 
 const run = randomUUID().slice(0, 8)
 const memberUsername = `phase03_member_${run}`
-const teamName = `Phase03 ZERO_R ${run}`
+const teamName = `Phase03 First Light ${run}`
 
 const password = process.env.E2E_ROOT_PASSWORD ?? ''
 let team = '',
@@ -29,7 +29,9 @@ async function logout(page: Page) {
 }
 async function workspace(page: Page) {
   await page.goto(projectURL())
-  await expect(page.getByRole('heading', { name: 'ZERO_R 项目闭环', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'First Light 项目闭环', exact: true }),
+  ).toBeVisible()
 }
 async function selectTask(page: Page, title: string) {
   await page.getByRole('button', { name: new RegExp(title) }).click()
@@ -95,7 +97,7 @@ test('real UI: login → select Team → create project', async ({ page }) => {
   await row.getByRole('button', { name: '项目', exact: true }).click()
   await expect(page).toHaveURL(new RegExp(`/teams/${team}/projects$`))
   await page.getByRole('button', { name: '新建项目', exact: true }).click()
-  await page.getByLabel('项目名称', { exact: true }).fill('ZERO_R 项目闭环')
+  await page.getByLabel('项目名称', { exact: true }).fill('First Light 项目闭环')
   await page.getByLabel('项目描述', { exact: true }).fill('真实 API、三级任务、精确进度与依赖')
   await page.getByLabel('项目负责人', { exact: true }).selectOption(root)
   await page.getByRole('button', { name: '创建项目', exact: true }).click()
@@ -327,5 +329,5 @@ test('real UI: Team switch leaves the previous project context', async ({ page }
   expect(other).toBeTruthy()
   await page.getByLabel('当前团队', { exact: true }).selectOption(other!)
   await expect(page).toHaveURL(new RegExp(`/teams/${other}/projects$`))
-  await expect(page.getByText('ZERO_R 项目闭环', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('First Light 项目闭环', { exact: true })).toHaveCount(0)
 })

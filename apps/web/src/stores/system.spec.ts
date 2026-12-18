@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useSystemStore } from './system'
 
 const meta = {
-  name: 'Nexora',
+  name: 'Aevum',
   version: '0.1.0',
   commit: 'abc1234',
   build_time: '2026-10-29T12:00:00Z',
@@ -115,7 +115,7 @@ describe('system store', () => {
 
     expect(store.meta).toBeNull()
     expect(store.readiness).toBeNull()
-    expect(store.error).toBe('无法连接到 Nexora API')
+    expect(store.error).toBe('无法连接到 Aevum API')
     expect(store.loading).toBe(false)
     expect(store.status).toBe('error')
     expect(store.isReady).toBe(false)

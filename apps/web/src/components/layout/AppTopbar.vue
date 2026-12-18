@@ -17,7 +17,7 @@ const auth = useAuthStore()
 const teams = useTeamsStore()
 const theme = useThemeStore()
 
-const title = computed(() => (typeof route.meta.title === 'string' ? route.meta.title : 'Nexora'))
+const title = computed(() => (typeof route.meta.title === 'string' ? route.meta.title : 'Aevum'))
 
 const themeLabel = computed(() => {
   if (theme.preference === 'light') return '浅色'

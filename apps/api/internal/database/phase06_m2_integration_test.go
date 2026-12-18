@@ -14,7 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/pressly/goose/v3"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/testdb"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/testdb"
 )
 
 func m2Exec(t *testing.T, ctx context.Context, db *sql.DB, stmt string, args ...any) {

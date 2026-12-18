@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/reqctx"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/reqctx"
 )
 
 func decodeEnvelope(t *testing.T, body []byte) errorEnvelope {
@@ -66,7 +66,7 @@ func TestWriteErrorHidesInternalCause(t *testing.T) {
 
 func TestDataUsesEnvelope(t *testing.T) {
 	recorder := httptest.NewRecorder()
-	Data(recorder, http.StatusOK, map[string]string{"name": "Nexora"})
+	Data(recorder, http.StatusOK, map[string]string{"name": "Aevum"})
 
 	if got := recorder.Header().Get("Content-Type"); got != "application/json; charset=utf-8" {
 		t.Errorf("content type = %q", got)
@@ -77,7 +77,7 @@ func TestDataUsesEnvelope(t *testing.T) {
 	if err := json.Unmarshal(recorder.Body.Bytes(), &payload); err != nil {
 		t.Fatalf("decode: %v", err)
 	}
-	if payload.Data["name"] != "Nexora" {
+	if payload.Data["name"] != "Aevum" {
 		t.Errorf("unexpected payload: %+v", payload)
 	}
 }

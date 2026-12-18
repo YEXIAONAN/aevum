@@ -18,14 +18,14 @@ ARG COMMIT=none
 ARG BUILD_TIME=unknown
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath \
       -ldflags "-s -w \
-        -X github.com/YEXIAONAN/Nexora/apps/api/internal/version.Version=${VERSION} \
-        -X github.com/YEXIAONAN/Nexora/apps/api/internal/version.Commit=${COMMIT} \
-        -X github.com/YEXIAONAN/Nexora/apps/api/internal/version.BuildTime=${BUILD_TIME}" \
-      -o /out/nexora-api ./cmd/server \
+        -X github.com/YEXIAONAN/aevum/apps/api/internal/version.Version=${VERSION} \
+        -X github.com/YEXIAONAN/aevum/apps/api/internal/version.Commit=${COMMIT} \
+        -X github.com/YEXIAONAN/aevum/apps/api/internal/version.BuildTime=${BUILD_TIME}" \
+      -o /out/aevum-api ./cmd/server \
  && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w" \
-      -o /out/nexora-migrate ./cmd/migrate \
+      -o /out/aevum-migrate ./cmd/migrate \
  && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w" \
-      -o /out/nexora-bootstrap ./cmd/bootstrap
+      -o /out/aevum-bootstrap ./cmd/bootstrap
 
 FROM alpine:3.22
 
@@ -33,7 +33,11 @@ RUN addgroup -S nexora && adduser -S -G nexora -h /app nexora \
  && apk add --no-cache ca-certificates wget \
  && mkdir -p /app/.data/attachments && chown -R nexora:nexora /app/.data && chmod 700 /app/.data/attachments
 
-COPY --from=build /out/nexora-api /out/nexora-migrate /out/nexora-bootstrap /usr/local/bin/
+COPY --from=build /out/aevum-api /out/aevum-migrate /out/aevum-bootstrap /usr/local/bin/
+# Keep existing container command overrides and operations scripts working.
+RUN ln -s aevum-api /usr/local/bin/nexora-api \
+ && ln -s aevum-migrate /usr/local/bin/nexora-migrate \
+ && ln -s aevum-bootstrap /usr/local/bin/nexora-bootstrap
 
 USER nexora
 WORKDIR /app
@@ -42,4 +46,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
   CMD wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1
 
-ENTRYPOINT ["nexora-api"]
+ENTRYPOINT ["aevum-api"]

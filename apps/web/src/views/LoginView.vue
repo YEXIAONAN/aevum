@@ -50,7 +50,7 @@ async function submit(): Promise<void> {
       error.value = reason.message
       fieldErrors.value = reason.fields ?? {}
     } else {
-      error.value = '无法连接到 Nexora API'
+      error.value = '无法连接到 Aevum API'
     }
   } finally {
     submitting.value = false
@@ -66,9 +66,9 @@ async function submit(): Promise<void> {
       <RouterLink to="/login" class="flex items-center gap-2.5">
         <span
           class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-semibold text-white"
-          >N</span
+          >A</span
         >
-        <span class="text-base font-semibold tracking-tight text-ink">Nexora</span>
+        <span class="text-base font-semibold tracking-tight text-ink">Aevum</span>
       </RouterLink>
 
       <div class="max-w-md">
@@ -95,7 +95,7 @@ async function submit(): Promise<void> {
         </ul>
       </div>
 
-      <p class="text-meta text-ink-subtle">Nexora Alpha · 团队内部试用</p>
+      <p class="text-meta text-ink-subtle">Aevum Alpha · 团队内部试用</p>
     </section>
 
     <section class="flex items-center justify-center px-4 py-10 sm:px-8">
@@ -103,9 +103,9 @@ async function submit(): Promise<void> {
         <div class="mb-8 flex items-center gap-2.5 lg:hidden">
           <span
             class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-semibold text-white"
-            >N</span
+            >A</span
           >
-          <span class="text-base font-semibold tracking-tight text-ink">Nexora</span>
+          <span class="text-base font-semibold tracking-tight text-ink">Aevum</span>
         </div>
 
         <div
@@ -136,7 +136,7 @@ async function submit(): Promise<void> {
 
         <div>
           <h1 class="text-xl font-semibold tracking-tight text-ink">登录</h1>
-          <p class="mt-1.5 text-sm text-ink-muted">使用你的 Nexora 账号进入工作台。</p>
+          <p class="mt-1.5 text-sm text-ink-muted">使用你的 Aevum 账号进入工作台。</p>
         </div>
 
         <form class="mt-6 space-y-4" @submit.prevent="submit">

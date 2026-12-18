@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/auth"
-	"github.com/YEXIAONAN/Nexora/apps/api/internal/config"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/auth"
+	"github.com/YEXIAONAN/aevum/apps/api/internal/config"
 )
 
 // rawLogin posts an arbitrary body with an explicit Content-Type and CSRF

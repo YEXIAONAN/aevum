@@ -20,8 +20,8 @@
 - 命名：`00001_baseline.sql`、`00002_create_users.sql`
 - 每个文件包含 `-- +goose Up` 与 `-- +goose Down`
 - 已发布的迁移不可修改；修正通过新迁移完成
-- 生产环境显式执行：`nexora-migrate -command up`
-- 回滚：`nexora-migrate -command down -steps N`；生产需 `-allow-destructive`
+- 生产环境显式执行：`aevum-migrate -command up`
+- 回滚：`aevum-migrate -command down -steps N`；生产需 `-allow-destructive`
 - 不使用 ORM 自动同步结构
 
 ## Phase 0 Schema

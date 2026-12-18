@@ -44,7 +44,7 @@ export const useSystemStore = defineStore('system', () => {
   const isReady = computed(() => status.value === 'ready')
 
   function errorMessage(reason: unknown): string {
-    return reason instanceof ApiError ? reason.message : '无法连接到 Nexora API'
+    return reason instanceof ApiError ? reason.message : '无法连接到 Aevum API'
   }
 
   async function refresh(): Promise<void> {

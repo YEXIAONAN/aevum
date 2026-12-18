@@ -91,7 +91,7 @@ mkdir -p "$WORK" "$SRC_ATTACH" "$RESTORE_ATTACH" "$BACKUP_DIR" "$BIN_DIR"
 chmod 700 "$WORK" "$SRC_ATTACH" "$RESTORE_ATTACH" "$BACKUP_DIR"
 
 echo "m6-split: building API binaries"
-(cd apps/api && go build -o "$BIN_DIR/nexora-migrate" ./cmd/migrate && go build -o "$BIN_DIR/nexora-bootstrap" ./cmd/bootstrap && go build -o "$BIN_DIR/nexora-api" ./cmd/server)
+(cd apps/api && go build -o "$BIN_DIR/aevum-migrate" ./cmd/migrate && go build -o "$BIN_DIR/aevum-bootstrap" ./cmd/bootstrap && go build -o "$BIN_DIR/aevum-api" ./cmd/server)
 
 echo "m6-split: recreating isolated databases"
 DB_TOUCHED=1
@@ -100,13 +100,13 @@ drop_db "$RESTORE_DB"
 create_db "$SRC_DB"
 SRC_URL="postgres://${DB_USER}:${PGPASSWORD}@127.0.0.1:${PG_PORT}/${SRC_DB}?sslmode=disable"
 RESTORE_URL="postgres://${DB_USER}:${PGPASSWORD}@127.0.0.1:${PG_PORT}/${RESTORE_DB}?sslmode=disable"
-NEXORA_DATABASE_URL="$SRC_URL" "$BIN_DIR/nexora-migrate" -command up
-printf '%s\n' "$ROOT_PASSWORD" | NEXORA_DATABASE_URL="$SRC_URL" "$BIN_DIR/nexora-bootstrap" -username root
+NEXORA_DATABASE_URL="$SRC_URL" "$BIN_DIR/aevum-migrate" -command up
+printf '%s\n' "$ROOT_PASSWORD" | NEXORA_DATABASE_URL="$SRC_URL" "$BIN_DIR/aevum-bootstrap" -username root
 
 echo "m6-split: starting source API on 127.0.0.1:$SRC_PORT"
 NEXORA_ENV=test NEXORA_HTTP_ADDR="127.0.0.1:$SRC_PORT" NEXORA_LOG_LEVEL=warn \
   NEXORA_DATABASE_URL="$SRC_URL" NEXORA_ATTACHMENT_DIR="$SRC_ATTACH" NEXORA_MIGRATE_ON_START=false \
-  "$BIN_DIR/nexora-api" >"$WORK/source-api.log" 2>&1 &
+  "$BIN_DIR/aevum-api" >"$WORK/source-api.log" 2>&1 &
 SRC_PID=$!
 wait_ready "$SRC_PORT" || die "source API did not become ready; see $WORK/source-api.log"
 
@@ -203,7 +203,7 @@ PY
 echo "m6-split: starting restored API on 127.0.0.1:$RESTORE_PORT"
 NEXORA_ENV=test NEXORA_HTTP_ADDR="127.0.0.1:$RESTORE_PORT" NEXORA_LOG_LEVEL=warn \
   NEXORA_DATABASE_URL="$RESTORE_URL" NEXORA_ATTACHMENT_DIR="$RESTORE_ATTACH" NEXORA_MIGRATE_ON_START=false \
-  "$BIN_DIR/nexora-api" >"$WORK/restore-api.log" 2>&1 &
+  "$BIN_DIR/aevum-api" >"$WORK/restore-api.log" 2>&1 &
 RESTORE_PID=$!
 wait_ready "$RESTORE_PORT" || die "restored API did not become ready; see $WORK/restore-api.log"
 

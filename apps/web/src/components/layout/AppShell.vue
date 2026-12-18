@@ -40,7 +40,7 @@ onMounted(async () => {
       <footer
         class="mx-auto flex w-full max-w-[var(--content-max)] flex-wrap items-center justify-between gap-2 px-[var(--content-padding-x)] pb-6 text-meta text-ink-subtle"
       >
-        <span>Nexora · 团队任务与贡献协作</span>
+        <span>Aevum · 团队任务与贡献协作</span>
         <span>数据按团队隔离 · 所有操作留痕</span>
       </footer>
     </div>

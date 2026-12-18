@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
           </div>
           <div class="card-footer">
             <p class="text-meta text-ink-subtle">
-              这是内部正式奖金结果，不代表已支付。模拟发放记录非实际转账，Nexora 不执行真实付款。
+              这是内部正式奖金结果，不代表已支付。模拟发放记录非实际转账，Aevum 不执行真实付款。
             </p>
             <RouterLink
               :to="{

@@ -42,9 +42,9 @@ mkdir -p "$BIN_DIR"
 echo "e2e: building API binaries"
 (
   cd apps/api
-  go build -o "$BIN_DIR/nexora-migrate" ./cmd/migrate
-  go build -o "$BIN_DIR/nexora-bootstrap" ./cmd/bootstrap
-  go build -o "$BIN_DIR/nexora-api" ./cmd/server
+  go build -o "$BIN_DIR/aevum-migrate" ./cmd/migrate
+  go build -o "$BIN_DIR/aevum-bootstrap" ./cmd/bootstrap
+  go build -o "$BIN_DIR/aevum-api" ./cmd/server
 )
 
 echo "e2e: recreating disposable database $E2E_DB on $PG_HOST:$PG_PORT"
@@ -76,14 +76,14 @@ PY_CLEANUP
 trap cleanup EXIT
 
 echo "e2e: applying migrations"
-"$BIN_DIR/nexora-migrate" -command up
+"$BIN_DIR/aevum-migrate" -command up
 
 echo "e2e: bootstrapping ROOT (random password, never printed)"
-printf '%s\n' "$ROOT_PASSWORD" | "$BIN_DIR/nexora-bootstrap" -username root
+printf '%s\n' "$ROOT_PASSWORD" | "$BIN_DIR/aevum-bootstrap" -username root
 
 echo "e2e: starting API on $API_ADDR"
 NEXORA_ENV=test NEXORA_HTTP_ADDR="$API_ADDR" NEXORA_LOG_LEVEL=warn \
-  "$BIN_DIR/nexora-api" >"$CACHE_DIR/e2e-api.log" 2>&1 &
+  "$BIN_DIR/aevum-api" >"$CACHE_DIR/e2e-api.log" 2>&1 &
 API_PID=$!
 
 for _ in $(seq 1 60); do

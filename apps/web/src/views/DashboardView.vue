@@ -313,7 +313,7 @@ function goTeam(): void {
   <div class="page-stack">
     <PageHeader
       eyebrow="工作台"
-      :title="team ? team.name : skeletonLoading ? '正在载入工作台' : '欢迎使用 Nexora'"
+      :title="team ? team.name : skeletonLoading ? '正在载入工作台' : '欢迎使用 Aevum'"
       :description="
         team
           ? `${teamSummary}。这里汇总你当前团队的待办、审核与项目进展。`
