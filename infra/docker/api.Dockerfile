@@ -1,7 +1,6 @@
 # syntax=docker/dockerfile:1.7
-# Pin the patch release: the 1.26.x line up to at least 1.26.10 carries
-# standard-library advisories that govulncheck reports as reachable.
-FROM golang:1.26.11-alpine AS build
+# Keep the Go patch version aligned with apps/api/go.mod.
+FROM golang:1.26.12-alpine AS build
 
 WORKDIR /src
 # Override when a different module proxy is required. Checksums in go.sum keep
